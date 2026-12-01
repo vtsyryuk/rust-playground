@@ -2,11 +2,11 @@
 set -euo pipefail
 version=$(tr -d '\r\n' < VERSION)
 name="rust-playground-$version-linux-x86_64"
-test "$(uname -s)" = Linux
-test "$(uname -m)" = x86_64
+[[ "$(uname -s)" == Linux ]]
+[[ "$(uname -m)" == x86_64 ]]
 stage="build/release-package/$name"
 mkdir -p "$stage/bin" release-assets
-test "$(cargo metadata --no-deps --format-version 1 | python3 -c 'import json,sys; p=json.load(sys.stdin)["packages"]; assert len({x["version"] for x in p}) == 1; print(p[0]["version"])')" = "$version"
+[[ "$(cargo metadata --no-deps --format-version 1 | python3 -c 'import json,sys; p=json.load(sys.stdin)["packages"]; assert len({x["version"] for x in p}) == 1; print(p[0]["version"])')" == "$version" ]]
 cargo test --workspace --locked
 cargo build --release --workspace --locked
 cp target/release/liquidity-hub-app "$stage/bin/"

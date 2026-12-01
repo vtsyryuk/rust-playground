@@ -64,7 +64,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ needs.verify.outputs.tag }}
         run: |
-          test "$(git rev-parse HEAD)" = "$VERIFIED_SHA"
+          [[ "$(git rev-parse HEAD)" == "$VERIFIED_SHA" ]]
           gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY"
 
       - name: Download verified release assets
