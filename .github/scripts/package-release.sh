@@ -19,4 +19,4 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 tar -xzf "release-assets/$name.tar.gz" -C "$work"
 "$work/$name/bin/liquidity-hub-app" --ticks 3
-(cd release-assets && sha256sum *.tar.gz > SHA256SUMS)
+(cd release-assets && sha256sum -- ./*.tar.gz > SHA256SUMS)
