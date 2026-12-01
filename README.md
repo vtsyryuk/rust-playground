@@ -1,7 +1,6 @@
 # Rust Liquidity Hub Playground
 
 [![CI](https://github.com/vtsyryuk/rust-playground/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vtsyryuk/rust-playground/actions/workflows/ci.yml)
-[![Coverage](https://github.com/vtsyryuk/rust-playground/actions/workflows/coverage.yml/badge.svg?branch=main)](https://github.com/vtsyryuk/rust-playground/actions/workflows/coverage.yml)
 [![CodeQL](https://github.com/vtsyryuk/rust-playground/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/vtsyryuk/rust-playground/actions/workflows/codeql.yml)
 [![SonarCloud](https://github.com/vtsyryuk/rust-playground/actions/workflows/sonarcloud.yml/badge.svg?branch=main)](https://github.com/vtsyryuk/rust-playground/actions/workflows/sonarcloud.yml)
 [![Rust Security](https://github.com/vtsyryuk/rust-playground/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/vtsyryuk/rust-playground/actions/workflows/security.yml)
@@ -24,24 +23,27 @@ The service acts as a liquidity hub:
 
 The current code is intentionally small. The hot path is in `liquidity-hub-core`, with no async runtime, no network code, and no logging.
 
+<!-- ci-status:start -->
 ## CI Status
 
-| Check | What it verifies |
-| --- | --- |
-| CI | Formatting, Clippy, workspace tests, release binary, actual startup/admin/shutdown and Docker build |
-| Coverage | LCOV from workspace tests with `cargo-llvm-cov` |
-| SonarCloud | Actions analysis imports LCOV and waits for the Sonar way quality gate |
-| Cloud E2E | Actual deployed `/health`, `/ready` tick count, and unknown-route behavior; URL required |
+| Build | Line Coverage | Branch Coverage | Instruction Coverage | Workflow Run |
+| --- | ---: | ---: | ---: | --- |
+| ✅ Passing | 49.17% | N/A | N/A | [#74](https://github.com/vtsyryuk/rust-playground/actions/runs/46591605305) |
+
+Last updated from `main` at 2026-12-01 06:36 UTC for commit `874201e`.
+<!-- ci-status:end -->
+
+CI runs the Rust checks, Docker build and LCOV coverage. Branch and instruction coverage are marked N/A because the current Rust coverage report does not measure them.
 
 ## Project Links
 
-- [SonarCloud project](https://sonarcloud.io/project/overview?id=vtsyryuk_rust-playground)
-- [Verified SonarCloud run](https://github.com/vtsyryuk/rust-playground/actions/runs/42792995545)
-- [Build/test CI](https://github.com/vtsyryuk/rust-playground/actions/workflows/ci.yml)
+- [Live demo health endpoint](https://rust-playground-liquidity-hub.onrender.com/health)
+- [Render service dashboard](https://dashboard.render.com/web/srv-dc7frjon74is73c9b63g)
+- [Render Blueprint](render.yaml)
 - [Cloud E2E workflow](https://github.com/vtsyryuk/rust-playground/actions/workflows/cloud-e2e.yml)
-- [Render Blueprint](render.yaml), [container](Dockerfile), and [Kubernetes manifest](deploy/k8s/liquidity-hub.yaml)
-
-**Cloud deployment required:** no `CLOUD_BASE_URL` is configured and no hosted demo is verified. Earlier successful Cloud E2E runs only printed a missing-URL notice; they were not cloud verification. A manual run now requires a real URL, and unconfigured scheduled checks are skipped.
+- [Cloud verification run](https://github.com/vtsyryuk/rust-playground/actions/runs/46698692083)
+- [SonarCloud summary](https://sonarcloud.io/project/overview?id=vtsyryuk_rust-playground)
+- [CI and coverage artifacts](https://github.com/vtsyryuk/rust-playground/actions/workflows/ci.yml)
 
 ## Requirements
 
@@ -65,7 +67,9 @@ curl http://localhost:8080/health  # ok
 curl http://localhost:8080/ready  # processed=100
 ```
 
-### Cloud Deployment — User Setup Needed
+### Cloud Deployment
+
+The demo is hosted on Render. Scheduled Cloud E2E runs use the repository’s `CLOUD_BASE_URL`. For a separate deployment:
 
 1. Create a Render Blueprint from [render.yaml](render.yaml), or deploy the provided image/manifest to your own cloud.
 2. Keep `LH_SERVE_ADMIN=true` and `LH_TICKS=100` for the supplied demo checks.
