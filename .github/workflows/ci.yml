@@ -67,7 +67,11 @@ jobs:
         with:
           context: .
           push: false
+          load: true
           tags: liquidity-hub:ci
+
+      - name: Smoke-test the packaged container as its non-root user
+        run: docker run --rm liquidity-hub:ci --ticks 3
 
   coverage:
     uses: ./.github/workflows/coverage.yml
