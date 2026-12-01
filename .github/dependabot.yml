@@ -24,4 +24,7 @@ updates:
       day: monday
       time: "04:30"
       timezone: Asia/Singapore
-
+    groups:
+      rust-tool-installer:
+        patterns:
+          - "taiki-e/install-action"
