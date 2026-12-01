@@ -37,10 +37,11 @@ CI runs the Rust checks, Docker build and LCOV coverage. Branch and instruction 
 
 ## Project Links
 
-- Live demo: deployment pending. A [local CLI/API demo](#demo-deployment) is available.
+- [Live demo health endpoint](https://rust-playground-liquidity-hub.onrender.com/health)
+- [Render service dashboard](https://dashboard.render.com/web/srv-dc7frjon74is73c9b63g)
 - [Render Blueprint](render.yaml)
 - [Cloud E2E workflow](https://github.com/vtsyryuk/rust-playground/actions/workflows/cloud-e2e.yml)
-- Verified cloud run: pending deployment and `CLOUD_BASE_URL` configuration
+- [Cloud verification run](https://github.com/vtsyryuk/rust-playground/actions/runs/46698692083)
 - [SonarCloud summary](https://sonarcloud.io/project/overview?id=vtsyryuk_rust-playground)
 - [CI and coverage artifacts](https://github.com/vtsyryuk/rust-playground/actions/workflows/ci.yml)
 
@@ -66,7 +67,9 @@ curl http://localhost:8080/health  # ok
 curl http://localhost:8080/ready  # processed=100
 ```
 
-### Cloud Deployment — User Setup Needed
+### Cloud Deployment
+
+The demo is hosted on Render. Scheduled Cloud E2E runs use the repository’s `CLOUD_BASE_URL`. For a separate deployment:
 
 1. Create a Render Blueprint from [render.yaml](render.yaml), or deploy the provided image/manifest to your own cloud.
 2. Keep `LH_SERVE_ADMIN=true` and `LH_TICKS=100` for the supplied demo checks.
