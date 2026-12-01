@@ -232,3 +232,13 @@ Production integration should implement:
 ## SonarCloud
 
 GitHub Actions owns analysis; Automatic Analysis is disabled and the SonarCloud primary branch is aligned to `main`. See [the SonarCloud setup guide](.github/SONARCLOUD.md) for coverage, activation and quality-gate behavior.
+
+## Versioned native releases
+
+Release **0.1.0** is available from [GitHub Releases](https://github.com/vtsyryuk/rust-playground/releases/tag/v0.1.0). Download `rust-playground-0.1.0-linux-x86_64.tar.gz` and `SHA256SUMS`, then verify with `sha256sum -c SHA256SUMS` before extracting.
+
+The archive contains runnable `bin/` executables, the source version, and `BUILD-INFO.txt` with the exact source commit. Binaries target **Linux x86_64, glibc 2.35 or newer (Ubuntu 22.04 baseline)**; they are not Windows/macOS executables. Repository access is required for private release assets.
+
+The Release binaries workflow builds and smoke-tests the extracted archive on PRs. Publishing a `v<VERSION>` GitHub release attaches the verified archive and checksums. Manual runs validate by default; `publish` requires an existing release at the exact verified commit. Update `VERSION` before releasing; published assets are never overwritten.
+
+Run `./bin/liquidity-hub-app --ticks 3` for a local smoke test or `./bin/liquidity-hub-app --ticks 100 --serve-admin --port 8080` for deployment testing. The existing Publish/CD workflows also publish a version-tagged container: `ghcr.io/vtsyryuk/rust-playground/liquidity-hub:v0.1.0`. Container publication does not deploy a cloud service.
