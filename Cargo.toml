@@ -16,7 +16,7 @@ repository = "https://github.com/vtsyryuk/rust-playground"
 anyhow = "1"
 clap = { version = "4", features = ["derive", "env"] }
 serde = { version = "1", features = ["derive"] }
-serde_json = "1"
+serde_json = "1.0.157"
 thiserror = "2"
 tokio = { version = "1.53.3", features = ["io-util", "macros", "net", "rt-multi-thread", "signal", "time"] }
 tracing = "0.1"
