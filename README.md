@@ -28,9 +28,9 @@ The current code is intentionally small. The hot path is in `liquidity-hub-core`
 
 | Build | Line Coverage | Branch Coverage | Instruction Coverage | Workflow Run |
 | --- | ---: | ---: | ---: | --- |
-| ✅ Passing | 49.17% | N/A | N/A | [#87](https://github.com/vtsyryuk/rust-playground/actions/runs/49689566155) |
+| ✅ Passing | 49.17% | N/A | N/A | [#96](https://github.com/vtsyryuk/rust-playground/actions/runs/53066429489) |
 
-Last updated from `main` at 2026-12-16 01:07 UTC for commit `e511417`.
+Last updated from `main` at 2027-01-01 01:06 UTC for commit `cdff259`.
 <!-- ci-status:end -->
 
 CI runs the Rust checks, Docker build and LCOV coverage. Branch and instruction coverage are marked N/A because the current Rust coverage report does not measure them.
